@@ -50,7 +50,9 @@ function Dashboard() {
           />
           <div className="widget-container">
             <StudentInvoices />
-            <StudentAttendance />
+            <StudentAttendance
+              customerLastNameKanji={customerProfileData?.last_name_kanji}
+            />
           </div>
         </div>
       </section>

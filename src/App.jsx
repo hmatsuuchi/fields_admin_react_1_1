@@ -1,5 +1,4 @@
-import React, { useEffect } from "react";
-import { useState } from "react";
+import React, { Fragment, useState, useEffect } from "react";
 // Axios
 import instance_authenticated from "./axios/axios_authenticated";
 // COMPONENTS
@@ -37,6 +36,7 @@ import BalanceSheet from "./staff/accounting/BalanceSheet";
 import AccountTransactions from "./staff/accounting/AccountTransactions";
 // COMPONENTS - CUSTOMER
 import CustomerDashboard from "./customer/dashboard/Dashboard";
+import StudentAttendanceDetails from "./customer/dashboard/dashboard/StudentAttendanceDetails";
 // COMPONENTS - DISPLAY - GENERAL
 import DisplayDashboard from "./display/dashboard/Dashboard";
 // COMPONENTS - DISPLAY - GAME
@@ -511,6 +511,16 @@ function App() {
           element={
             <CustomerProtectedRoute isAuth={isAuth} isCustomer={isCustomer}>
               <CustomerDashboard />
+            </CustomerProtectedRoute>
+          }
+        ></Route>
+
+        {/* CUSTOMER ROUTES - STUDENT ATTENDANCE DETAILS */}
+        <Route
+          path="/customer/dashboard/student_attendance_details"
+          element={
+            <CustomerProtectedRoute isAuth={isAuth} isCustomer={isCustomer}>
+              <StudentAttendanceDetails />
             </CustomerProtectedRoute>
           }
         ></Route>

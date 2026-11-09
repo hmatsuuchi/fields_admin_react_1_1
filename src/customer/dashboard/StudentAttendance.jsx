@@ -1,12 +1,14 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 // AXIOS
 import instance from "../../axios/axios_authenticated";
-// CSS
-import "./StudentAttendance.scss";
 // COMPONENTS
 import LoadingSpinner from "./LoadingSpinner";
+// CSS
+import "./StudentAttendance.scss";
+// REACT ROUTER
+import { Link } from "react-router-dom";
 
-function StudentAttendance() {
+function StudentAttendance({ customerLastNameKanji }) {
   /* ------------------------------------------- */
   /* ------------------ STATE ------------------ */
   /* ------------------------------------------- */
@@ -29,7 +31,6 @@ function StudentAttendance() {
       .then((response) => {
         if (response) {
           setAttendanceData(response.data.student_attendance);
-          console.log(response.data.student_attendance);
         }
       })
       .catch((error) => {
@@ -96,18 +97,7 @@ function StudentAttendance() {
       6: "土",
     };
 
-    return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日 (${dayOfWeekJapanese[date.getDay()]})`;
-  };
-
-  // formats start time and duration
-  const formatStartEndTime = (startTime, duration) => {
-    const [hours, minutes] = startTime.split(":").map(Number);
-
-    const totalMinutes = (hours * 60 + minutes + duration) % (24 * 60);
-
-    return `${startTime.slice(0, 5)} ~ ${String(Math.floor(totalMinutes / 60)).padStart(2, "0")}:${String(
-      totalMinutes % 60,
-    ).padStart(2, "0")}`;
+    return `${date.getFullYear()}年${String(date.getMonth() + 1).padStart(2, "0")}月${String(date.getDate()).padStart(2, "0")}日 (${dayOfWeekJapanese[date.getDay()]})`;
   };
 
   /* ---------------------------------------- */
@@ -117,7 +107,14 @@ function StudentAttendance() {
   return (
     <section id="student-attendance-section">
       <div className="student-attendance-container customer-card">
-        <div className="customer-card-title">出欠履歴</div>
+        <div className="student-attendance-header">
+          <div className="customer-card-title">出欠履歴</div>
+          <Link
+            to="/customer/dashboard/student_attendance_details"
+            state={{ customerLastNameKanji }}
+            className="details-button"
+          ></Link>
+        </div>
         {attendanceData ? (
           <div className="customer-card-content">
             <div
@@ -169,52 +166,9 @@ function StudentAttendance() {
                                   }}
                                 />
                                 <div className="event-date">{`${formatDateJapanese(record.attendance_reverse_relationship[0].date)}`}</div>
-                                <div className="event-start-end-time">
-                                  {formatStartEndTime(
-                                    record.attendance_reverse_relationship[0]
-                                      .linked_class.start_time,
-                                    record.attendance_reverse_relationship[0]
-                                      .linked_class.event_type.duration,
-                                  )}
-                                </div>
-                                <div className="event-name-type">
-                                  {`${record.attendance_reverse_relationship[0].linked_class.event_name}（${
-                                    record.attendance_reverse_relationship[0]
-                                      .linked_class.event_type.name
-                                  }）`}
-                                </div>
-                                <div className="instructor-name">{`${record.attendance_reverse_relationship[0].linked_class.primary_instructor.last_name_kanji}先生`}</div>
                                 <div
                                   className={`attendance-status ${statusClassConverter[record.status]}`}
                                 ></div>
-                                {record.lesson_note ? (
-                                  <div className="note-container">
-                                    <div className="note-title">
-                                      レッスン内容
-                                    </div>
-                                    <div className="lesson-note">
-                                      {record.lesson_note}
-                                    </div>
-                                    {record.homework_note ? (
-                                      <div className="note-container">
-                                        <div className="note-title">宿題</div>
-                                        <div className="homework-note">
-                                          {record.homework_note}
-                                        </div>
-                                      </div>
-                                    ) : null}
-                                  </div>
-                                ) : null}
-                                {record.student_note ? (
-                                  <div className="note-container">
-                                    <div className="note-title">
-                                      フィードバック
-                                    </div>
-                                    <div className="student-note">
-                                      {record.student_note}
-                                    </div>
-                                  </div>
-                                ) : null}
                               </div>
                             ),
                           )
