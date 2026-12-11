@@ -33,7 +33,6 @@ function StudentAttendanceDetails({
       .then((response) => {
         if (response) {
           setAttendanceData(response.data.student_attendance);
-          console.log(response.data.student_attendance);
         }
       })
       .catch((error) => {
@@ -138,7 +137,7 @@ function StudentAttendanceDetails({
                                       <div
                                         className="instructor-icon"
                                         style={{
-                                          backgroundImage: `url("/public/img/instructors/${record.attendance_reverse_relationship[0].instructor_icon_stub}")`,
+                                          backgroundImage: `url("/img/instructors/${record.attendance_reverse_relationship[0].instructor_icon_stub}")`,
                                         }}
                                       />
                                       <div className="attendance-data-container">
