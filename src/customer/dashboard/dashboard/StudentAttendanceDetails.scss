@@ -1,15 +1,289 @@
-$teal: rgb(0, 184, 168);
-$beige: #f8f3d4;
-$red: #f6416c;
+$teal: rgb(0, 184, 169);
+$beige: rgb(248, 243, 212);
+$red: rgb(246, 65, 108);
 $yellow: rgb(255, 222, 125);
 
 $grey-dark: rgb(50, 50, 50);
 $grey-medium: rgb(100, 100, 100);
 $grey-light: rgb(150, 150, 150);
+$grey-lighter: rgb(200, 200, 200);
+
+// palette 1
+$p1-blue-1: #1a3263;
+$p1-blue-2: #547792;
+$p1-orange-1: #fab95b;
+$p1-grey-1: #e8e2db;
+
+// palette 2
+$p2-blue-1: #154d71;
+$p2-blue-2: #1c6ea4;
+$p2-blue-3: #33a1e0;
+$p2-yellow-1: #fff9af;
+
+// palette 3
+$p3-green-1: #edf1d6;
+$p3-green-2: #9dc08b;
+$p3-green-3: #609966;
+$p3-green-4: #40513b;
+
+.attendance-details-page {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  justify-items: center;
+}
 
 #student-attendance-details-section {
   width: 100%;
-  height: 100vh;
 
-  background-color: #ffffff;
+  scrollbar-width: none; // Firefox
+  -ms-overflow-style: none; // old Edge/IE
+
+  &::-webkit-scrollbar {
+    display: none; // Chrome, Safari
+  }
+
+  background-color: rgb(235, 235, 235);
+
+  overflow-y: auto;
+
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+
+  .student-attendance-details-container {
+    justify-self: center;
+
+    width: 100%;
+    max-width: 700px;
+
+    display: grid;
+
+    .customer-card-content {
+      margin-top: 4.7rem;
+
+      display: grid;
+
+      .student-tabs {
+        position: fixed;
+
+        grid-row: 1;
+        grid-column: 1;
+
+        align-self: start;
+        justify-self: center;
+
+        margin-top: 0.5rem;
+        padding: 0.6rem 1.2rem;
+
+        border-radius: 99rem;
+
+        z-index: 1;
+
+        background-color: rgba(235, 235, 235, 0.7);
+
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+
+        display: grid;
+        grid-auto-flow: column;
+        justify-content: center;
+        justify-items: center;
+        grid-column-gap: 0.3rem;
+
+        .tab {
+          cursor: pointer;
+
+          user-select: none;
+
+          padding: 0 0.2rem 0.1rem 0.2rem;
+
+          border-bottom: solid 2px $p1-grey-1;
+
+          transition: border-bottom-color 400ms ease-out;
+
+          font-size: 0.9rem;
+
+          &.selected {
+            border-bottom: solid 2px $p1-blue-1;
+
+            pointer-events: none;
+          }
+        }
+
+        &.single {
+          .tab {
+            font-size: 1rem;
+          }
+        }
+
+        &.quadruple {
+          .tab {
+            font-size: 0.8rem;
+          }
+        }
+
+        &.too-many {
+          .tab {
+            font-size: 0.58rem;
+          }
+        }
+      }
+
+      .attendance-records-data-container {
+        margin-top: 3.3rem;
+
+        grid-row: 1;
+        grid-column: 1;
+
+        display: grid;
+
+        .student-attendance-record-data {
+          display: none;
+
+          padding: 0.5rem 0;
+          margin-bottom: 10rem;
+
+          grid-row: 1;
+          grid-column: 1;
+
+          height: auto;
+          align-content: start;
+
+          grid-row-gap: 1rem;
+
+          &.selected {
+            display: grid;
+
+            animation: fadeIn 1000ms forwards;
+          }
+
+          @keyframes fadeIn {
+            from {
+              opacity: 0;
+            }
+            to {
+              opacity: 1;
+            }
+          }
+
+          .record-container {
+            margin: 0 0.5rem;
+            padding: 1rem;
+
+            background-color: #ffffff;
+
+            border-radius: 1rem;
+
+            display: grid;
+            grid-template-columns: 2.5rem auto 2rem;
+            grid-row-gap: 1rem;
+
+            .status-indictator {
+              grid-column: -2 / -1;
+
+              width: 100%;
+              aspect-ratio: 1 / 1;
+
+              background-color: $grey-lighter;
+
+              border-radius: 50%;
+
+              background-image: url("/public/img/attendance/pending_white.svg");
+              background-repeat: no-repeat;
+              background-position: center;
+              background-size: auto 55%;
+
+              &.absent {
+                background-color: $p1-orange-1;
+                background-image: url("/public/img/attendance/absent_white.svg");
+              }
+
+              &.present {
+                background-color: $p1-blue-1;
+                background-image: url("/public/img/attendance/present_white.svg");
+              }
+            }
+
+            .instructor-icon {
+              grid-row: 1;
+              grid-column: 1;
+
+              width: 100%;
+              aspect-ratio: 1 / 1;
+
+              background-color: $teal;
+
+              border-radius: 50%;
+
+              background-repeat: no-repeat;
+              background-position: 50% calc(100% + 2px);
+              background-size: auto 95%;
+            }
+
+            .instructor-name {
+              grid-row: 1;
+              grid-column: 2;
+
+              align-self: center;
+
+              margin-left: 0.5rem;
+            }
+
+            .attendance-data-container {
+              grid-column: 1 / -1;
+
+              .date,
+              .start-time,
+              .event-name {
+                font-size: 0.9rem;
+              }
+            }
+
+            .note-content-container {
+              grid-column: 1 / -1;
+
+              display: grid;
+              grid-row-gap: 0.75rem;
+
+              .note-container {
+                grid-column: 1 / -1;
+
+                border: solid 2px $grey-lighter;
+                border-radius: 0.5rem;
+
+                font-size: 0.9rem;
+
+                padding: 0.5rem;
+
+                .note-title {
+                  font-weight: 500;
+                }
+
+                .note-content {
+                  margin-left: 0.4rem;
+                }
+              }
+            }
+
+            &.absent {
+              .note-content-container {
+                .note-container {
+                  border: 2px solid $p1-orange-1;
+                }
+              }
+            }
+
+            &.present {
+              .note-content-container {
+                .note-container {
+                  border: 2px solid $p1-blue-1;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 }

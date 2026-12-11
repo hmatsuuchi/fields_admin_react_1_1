@@ -27,8 +27,8 @@ $p3-green-3: #609966;
 $p3-green-4: #40513b;
 
 #student-invoice-section {
-  grid-column: 1;
-  grid-row: 1;
+  grid-column: 1 / -1;
+  grid-row: 2;
 
   aspect-ratio: 1 / 1;
   width: 100%;
@@ -276,6 +276,13 @@ $p3-green-4: #40513b;
   }
 }
 
+@media (min-width: 700px) {
+  #student-invoice-section {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
 @media (min-width: 900px) {
   #student-invoice-section {
     .student-invoice-container {
@@ -284,6 +291,64 @@ $p3-green-4: #40513b;
 
         .status-indicator {
           width: clamp(0.85rem, 1.5vw, 1.1rem);
+        }
+      }
+
+      .customer-card-content {
+        .student-tabs {
+          &.quadruple {
+            .tab {
+              font-size: 0.75rem;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 950px) {
+  #student-invoice-section {
+    .student-invoice-container {
+      .customer-card-content {
+        .student-tabs {
+          &.quadruple {
+            .tab {
+              font-size: 0.8rem;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 1000px) {
+  #student-invoice-section {
+    .student-invoice-container {
+      .customer-card-content {
+        .student-tabs {
+          &.quadruple {
+            .tab {
+              font-size: 0.85rem;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 1050px) {
+  #student-invoice-section {
+    .student-invoice-container {
+      .customer-card-content {
+        .student-tabs {
+          &.quadruple {
+            .tab {
+              font-size: 0.9rem;
+            }
+          }
         }
       }
     }
@@ -298,6 +363,48 @@ $p3-green-4: #40513b;
 
         .status-indicator {
           width: clamp(0.85rem, 1vw, 1.1rem);
+        }
+      }
+
+      .customer-card-content {
+        .student-tabs {
+          &.quadruple {
+            .tab {
+              font-size: 0.75rem;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 1250px) {
+  #student-invoice-section {
+    .student-invoice-container {
+      .customer-card-content {
+        .student-tabs {
+          &.quadruple {
+            .tab {
+              font-size: 0.8rem;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 1300px) {
+  #student-invoice-section {
+    .student-invoice-container {
+      .customer-card-content {
+        .student-tabs {
+          &.quadruple {
+            .tab {
+              font-size: 0.85rem;
+            }
+          }
         }
       }
     }

@@ -4,16 +4,20 @@ import instance from "../../axios/axios_authenticated";
 // CSS
 import "./Dashboard.scss";
 // COMPONENTS
+import BackButton from "./BackButton";
 import TopBar from "./TopBar";
 import StudentInvoices from "./StudentInvoices";
 import StudentAttendance from "./StudentAttendance";
 
-function Dashboard() {
+function Dashboard({
+  customerProfileData,
+  setCustomerProfileData,
+  backButtonParams,
+  setBackButtonParams,
+}) {
   /* ------------------------------------------- */
   /* ------------------ STATE ------------------ */
   /* ------------------------------------------- */
-
-  const [customerProfileData, setCustomerProfileData] = useState(null);
 
   /* ----------------------------------------------- */
   /* ------------------ FUNCTIONS ------------------ */
@@ -45,14 +49,20 @@ function Dashboard() {
     <Fragment>
       <section id="customer-dashboard-section">
         <div className="customer-dashboard-container">
+          <BackButton
+            backButtonParams={backButtonParams}
+            setBackButtonParams={setBackButtonParams}
+          />
           <TopBar
             customerLastNameKanji={customerProfileData?.last_name_kanji}
+            setBackButtonParams={setBackButtonParams}
           />
           <div className="widget-container">
-            <StudentInvoices />
             <StudentAttendance
               customerLastNameKanji={customerProfileData?.last_name_kanji}
+              setBackButtonParams={setBackButtonParams}
             />
+            <StudentInvoices />
           </div>
         </div>
       </section>

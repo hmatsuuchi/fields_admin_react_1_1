@@ -53,7 +53,7 @@ function StudentInvoices() {
   return (
     <section id="student-invoice-section">
       <div className="student-invoice-container customer-card">
-        <div className="customer-card-title">明細書</div>
+        <div className="customer-card-title">月謝</div>
         <div className="customer-card-content">
           <div
             className={`student-tabs ${invoiceData ? numberOfStudentsClass[invoiceData.length] || "" : ""}`}

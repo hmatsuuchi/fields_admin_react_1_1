@@ -99,6 +99,14 @@ function App() {
     birth_month_day: 0,
   });
 
+  // CUSTOMER DASHBOARD PROPS
+  const [backButtonParams, setBackButtonParams] = useState({
+    isVisible: false,
+    text: "",
+    link: "",
+  });
+  const [customerProfileData, setCustomerProfileData] = useState(null);
+
   /* ------------------------------------------- */
   /* ---------------- FUNCTIONS ---------------- */
   /* ------------------------------------------- */
@@ -510,7 +518,12 @@ function App() {
           path="/customer/dashboard"
           element={
             <CustomerProtectedRoute isAuth={isAuth} isCustomer={isCustomer}>
-              <CustomerDashboard />
+              <CustomerDashboard
+                customerProfileData={customerProfileData}
+                setCustomerProfileData={setCustomerProfileData}
+                backButtonParams={backButtonParams}
+                setBackButtonParams={setBackButtonParams}
+              />
             </CustomerProtectedRoute>
           }
         ></Route>
@@ -520,7 +533,12 @@ function App() {
           path="/customer/dashboard/student_attendance_details"
           element={
             <CustomerProtectedRoute isAuth={isAuth} isCustomer={isCustomer}>
-              <StudentAttendanceDetails />
+              <StudentAttendanceDetails
+                customerProfileData={customerProfileData}
+                setCustomerProfileData={setCustomerProfileData}
+                backButtonParams={backButtonParams}
+                setBackButtonParams={setBackButtonParams}
+              />
             </CustomerProtectedRoute>
           }
         ></Route>

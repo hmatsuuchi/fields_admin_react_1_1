@@ -1,4 +1,10 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  useCallback,
+  Fragment,
+} from "react";
 // AXIOS
 import instance from "../../axios/axios_authenticated";
 // COMPONENTS
@@ -8,7 +14,7 @@ import "./StudentAttendance.scss";
 // REACT ROUTER
 import { Link } from "react-router-dom";
 
-function StudentAttendance({ customerLastNameKanji }) {
+function StudentAttendance({ customerLastNameKanji, setBackButtonParams }) {
   /* ------------------------------------------- */
   /* ------------------ STATE ------------------ */
   /* ------------------------------------------- */
@@ -16,15 +22,11 @@ function StudentAttendance({ customerLastNameKanji }) {
   const [attendanceData, setAttendanceData] = useState(null);
   const [selectedStudentIndex, setSelectedStudentIndex] = useState(0);
 
-  // reference to the notes body container for overflow detection
-  const bodyRefs = useRef(new Map());
-  const [edges, setEdges] = useState({});
-
   /* ----------------------------------------------- */
   /* ------------------ FUNCTIONS ------------------ */
   /* ----------------------------------------------- */
 
-  /* fetches revenue by month data from the API */
+  /* fetches student attendance data from the API */
   const fetchAttendanceData = () => {
     instance
       .get("api/dashboard/dashboard/attendance_for_customer/")
@@ -52,31 +54,6 @@ function StudentAttendance({ customerLastNameKanji }) {
     5: "too-many",
   };
 
-  // detect if the notes body is overflowing and update the state accordingly
-  const update = useCallback((index, el) => {
-    if (!el) return;
-
-    const top = el.scrollTop > 1;
-    const bottom = el.scrollTop + el.clientHeight < el.scrollHeight - 1;
-
-    setEdges((prev) => {
-      const current = prev[index] ?? {};
-      if (current.top === top && current.bottom === bottom) return prev;
-      return { ...prev, [index]: { top, bottom } };
-    });
-  }, []);
-
-  useEffect(() => {
-    const observer = new ResizeObserver(() => {
-      bodyRefs.current.forEach((el, index) => update(index, el));
-    });
-
-    bodyRefs.current.forEach((el) => observer.observe(el));
-    bodyRefs.current.forEach((el, index) => update(index, el));
-
-    return () => observer.disconnect();
-  }, [attendanceData, update]);
-
   const statusClassConverter = {
     2: "unknown",
     3: "present",
@@ -84,20 +61,22 @@ function StudentAttendance({ customerLastNameKanji }) {
   };
 
   // converts date string to Japanese formatted date
-  const formatDateJapanese = (dateString) => {
+  const formatDate = (dateString) => {
     const date = new Date(dateString);
 
     const dayOfWeekJapanese = {
-      0: "日",
-      1: "月",
-      2: "火",
-      3: "水",
-      4: "木",
-      5: "金",
-      6: "土",
+      0: "日曜日",
+      1: "月曜日",
+      2: "火曜日",
+      3: "水曜日",
+      4: "木曜日",
+      5: "金曜日",
+      6: "土曜日",
     };
 
-    return `${date.getFullYear()}年${String(date.getMonth() + 1).padStart(2, "0")}月${String(date.getDate()).padStart(2, "0")}日 (${dayOfWeekJapanese[date.getDay()]})`;
+    const formattedDate = `${String(date.getMonth() + 1)}/${String(date.getDate())}`;
+
+    return { date: formattedDate, day: dayOfWeekJapanese[date.getDay()] };
   };
 
   /* ---------------------------------------- */
@@ -113,74 +92,110 @@ function StudentAttendance({ customerLastNameKanji }) {
             to="/customer/dashboard/student_attendance_details"
             state={{ customerLastNameKanji }}
             className="details-button"
-          ></Link>
+            onClick={() =>
+              setBackButtonParams({
+                isVisible: true,
+                text: "ダッシュボードへ戻る",
+                link: "/customer/dashboard/",
+              })
+            }
+          >
+            明細を見る
+          </Link>
         </div>
         {attendanceData ? (
-          <div className="customer-card-content">
-            <div
-              className={`student-tabs ${attendanceData ? numberOfStudentsClass[attendanceData.length] || "" : ""}`}
-            >
-              {attendanceData && attendanceData.length > 0
-                ? attendanceData.map((student, index) => {
-                    return (
-                      <div
-                        key={index}
-                        className={`tab${selectedStudentIndex === index ? " selected" : ""}`}
-                        onClick={() => setSelectedStudentIndex(index)}
-                      >
-                        {`${student.last_name_kanji} ${student.first_name_kanji}`}
-                      </div>
-                    );
-                  })
-                : null}
-            </div>
-            <div className="attendance-records-data-container">
-              {attendanceData && attendanceData.length > 0
-                ? attendanceData.map((student, index) => {
-                    return (
-                      <div
-                        key={index}
-                        ref={(el) => {
-                          if (el) bodyRefs.current.set(index, el);
-                          else bodyRefs.current.delete(index);
-                        }}
-                        onScroll={(event) => update(index, event.currentTarget)}
-                        className={`student-attendance-record-data ${
-                          selectedStudentIndex === index ? "selected" : ""
-                        } ${edges[index]?.top ? "has-top" : ""} ${
-                          edges[index]?.bottom ? "has-bottom" : ""
-                        }`}
-                      >
-                        {student.attendance_records &&
-                        student.attendance_records.length > 0 ? (
-                          student.attendance_records.map(
-                            (record, recordIndex) => (
-                              <div
-                                className="record-container"
-                                key={recordIndex}
-                              >
+          <Fragment>
+            <div className="customer-card-content">
+              <div
+                className={`student-tabs ${attendanceData ? numberOfStudentsClass[attendanceData.length] || "" : ""}`}
+              >
+                {attendanceData && attendanceData.length > 0
+                  ? attendanceData.map((student, index) => {
+                      return (
+                        <div
+                          key={index}
+                          className={`tab${selectedStudentIndex === index ? " selected" : ""}`}
+                          onClick={() => setSelectedStudentIndex(index)}
+                        >
+                          {`${student.last_name_kanji} ${student.first_name_kanji}`}
+                        </div>
+                      );
+                    })
+                  : null}
+              </div>
+              <div className="attendance-records-data-container">
+                {attendanceData && attendanceData.length > 0
+                  ? attendanceData.map((student, index) => {
+                      return (
+                        <div
+                          key={index}
+                          className={`student-attendance-record-data ${
+                            selectedStudentIndex === index ? "selected" : ""
+                          }`}
+                        >
+                          {student.attendance_records &&
+                          student.attendance_records.length > 0 ? (
+                            student.attendance_records.map(
+                              (record, recordIndex) => (
                                 <div
-                                  className="instructor-icon"
-                                  style={{
-                                    backgroundImage: `url("/img/instructors/${record.attendance_reverse_relationship[0].linked_class.primary_instructor.icon_stub}")`,
-                                  }}
-                                />
-                                <div className="event-date">{`${formatDateJapanese(record.attendance_reverse_relationship[0].date)}`}</div>
-                                <div
-                                  className={`attendance-status ${statusClassConverter[record.status]}`}
-                                ></div>
-                              </div>
-                            ),
-                          )
-                        ) : (
-                          <div>No attendance records</div>
-                        )}
-                      </div>
-                    );
-                  })
-                : null}
+                                  key={recordIndex}
+                                  className={`record-container ${statusClassConverter[record.status]}`}
+                                >
+                                  <div className="indicator-symbol">
+                                    <span className="attendance-tooltip">
+                                      <div className="tooltip-start-time">
+                                        {record.attendance_reverse_relationship[0].start_time.slice(
+                                          0,
+                                          5,
+                                        )}
+                                      </div>
+                                      <div className="tooltip-day">
+                                        {
+                                          formatDate(
+                                            record
+                                              .attendance_reverse_relationship[0]
+                                              .date,
+                                          ).day
+                                        }
+                                      </div>
+
+                                      <div className="tooltip-instructor">
+                                        {`${
+                                          record
+                                            .attendance_reverse_relationship[0]
+                                            .instructor_last_name
+                                        }先生`}
+                                      </div>
+                                    </span>
+                                  </div>
+                                  <div className="event-date">
+                                    {
+                                      formatDate(
+                                        record
+                                          .attendance_reverse_relationship[0]
+                                          .date,
+                                      ).date
+                                    }
+                                  </div>
+                                </div>
+                              ),
+                            )
+                          ) : (
+                            <div>No attendance records</div>
+                          )}
+                        </div>
+                      );
+                    })
+                  : null}
+              </div>
             </div>
-          </div>
+            <div className="attendance-records-key-container">
+              <div className="status-indicator present"></div>
+              <div className="key-text">出席</div>
+              <div className="status-indicator absent"></div>
+              <div className="key-text">欠席</div>
+            </div>
+          </Fragment>
         ) : (
           <LoadingSpinner />
         )}

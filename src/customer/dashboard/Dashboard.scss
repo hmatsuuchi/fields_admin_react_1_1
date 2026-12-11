@@ -11,14 +11,24 @@ $grey-light: rgb(150, 150, 150);
   .customer-dashboard-container {
     background-color: rgb(235, 235, 235);
 
-    min-height: calc(150vh);
+    height: 100dvh;
 
-    padding-bottom: 40rem;
+    overflow-y: auto;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
 
     display: grid;
     align-content: start;
 
     .widget-container {
+      margin-top: 5rem;
+      margin-bottom: 10rem;
+
       grid-row: 2;
 
       justify-self: center;

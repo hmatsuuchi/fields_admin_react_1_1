@@ -8,8 +8,16 @@ $grey-medium: rgb(100, 100, 100);
 $grey-light: rgb(150, 150, 150);
 
 #top-bar-section {
+  z-index: 1;
+  position: fixed;
+
   .top-bar-container {
-    width: calc(100vw - 1rem);
+    background-color: rgba(235, 235, 235, 0.7);
+
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+
+    width: 100vw;
 
     padding: 1rem;
 
@@ -41,6 +49,10 @@ $grey-light: rgb(150, 150, 150);
         background-size: contain;
 
         transform: rotate(6deg);
+
+        &.is-dashboard {
+          pointer-events: none;
+        }
       }
 
       .fields-name {
@@ -61,6 +73,10 @@ $grey-light: rgb(150, 150, 150);
     }
 
     .menu-button {
+      // disable menu
+      opacity: 0;
+      pointer-events: none;
+
       height: 27px;
 
       border-radius: 50%;
