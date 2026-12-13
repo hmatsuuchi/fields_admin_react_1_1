@@ -11,7 +11,7 @@ $grey-light: rgb(150, 150, 150);
   .customer-dashboard-container {
     background-color: rgb(235, 235, 235);
 
-    height: 100dvh;
+    min-height: 100dvh;
 
     overflow-y: auto;
 
@@ -27,7 +27,7 @@ $grey-light: rgb(150, 150, 150);
 
     .widget-container {
       margin-top: 5rem;
-      margin-bottom: 10rem;
+      margin-bottom: 5rem;
 
       grid-row: 2;
 
@@ -53,6 +53,27 @@ $grey-light: rgb(150, 150, 150);
 
         .customer-card-title {
           font-size: 1.1rem;
+          font-weight: 500;
+        }
+      }
+    }
+
+    .footer-container {
+      grid-row: 3;
+
+      margin-bottom: 10rem;
+
+      .contact-info-container {
+        padding: 0 1rem;
+
+        font-size: 0.9rem;
+
+        display: grid;
+        justify-content: center;
+        justify-items: center;
+
+        .name {
+          font-size: 1rem;
           font-weight: 500;
         }
       }

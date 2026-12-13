@@ -1,9 +1,9 @@
 import React from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 // CSS
 import "./BackButton.scss";
 
-function BackButton({ backButtonParams, setBackButtonParams }) {
+function BackButton({ customerBackButtonParams, setCustomerBackButtonParams }) {
   /* ----------------------------------------------- */
   /* ------------------ FUNCTIONS ------------------ */
   /* ----------------------------------------------- */
@@ -15,20 +15,21 @@ function BackButton({ backButtonParams, setBackButtonParams }) {
   return (
     <section id="back-button-section">
       <div
-        className={`back-button-container ${backButtonParams.isVisible ? "" : "hidden"}`}
+        className={`back-button-container ${customerBackButtonParams.isVisible ? "" : "hidden"}`}
       >
         <Link
           className="back-button"
-          to={backButtonParams.link}
+          to={customerBackButtonParams.link}
           onClick={() =>
-            setBackButtonParams({
+            setCustomerBackButtonParams({
+              originSet: false,
               isVisible: false,
               text: "",
               link: "",
             })
           }
         >
-          {backButtonParams.text}
+          {customerBackButtonParams.text}
         </Link>
       </div>
     </section>

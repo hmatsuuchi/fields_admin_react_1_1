@@ -14,7 +14,7 @@ import "./StudentAttendance.scss";
 // REACT ROUTER
 import { Link } from "react-router-dom";
 
-function StudentAttendance({ customerLastNameKanji, setBackButtonParams }) {
+function StudentAttendance({ setCustomerBackButtonParams }) {
   /* ------------------------------------------- */
   /* ------------------ STATE ------------------ */
   /* ------------------------------------------- */
@@ -90,10 +90,10 @@ function StudentAttendance({ customerLastNameKanji, setBackButtonParams }) {
           <div className="customer-card-title">出欠履歴</div>
           <Link
             to="/customer/dashboard/student_attendance_details"
-            state={{ customerLastNameKanji }}
             className="details-button"
             onClick={() =>
-              setBackButtonParams({
+              setCustomerBackButtonParams({
+                originSet: true,
                 isVisible: true,
                 text: "ダッシュボードへ戻る",
                 link: "/customer/dashboard/",

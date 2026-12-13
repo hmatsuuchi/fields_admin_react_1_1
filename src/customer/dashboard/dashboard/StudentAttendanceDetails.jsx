@@ -12,8 +12,9 @@ import { useLocation } from "react-router-dom";
 
 function StudentAttendanceDetails({
   customerProfileData,
-  backButtonParams,
-  setBackButtonParams,
+  setCustomerProfileData,
+  customerBackButtonParams,
+  setCustomerBackButtonParams,
 }) {
   /* ------------------------------------------- */
   /* ------------------ STATE ------------------ */
@@ -25,6 +26,18 @@ function StudentAttendanceDetails({
   /* ----------------------------------------------- */
   /* ------------------ FUNCTIONS ------------------ */
   /* ----------------------------------------------- */
+
+  // sets back button default if not set by origin
+  const setDefaultBackButton = () => {
+    if (!customerBackButtonParams?.originSet) {
+      setCustomerBackButtonParams({
+        originSet: false,
+        isVisible: true,
+        text: "ダッシュボードへ戻る",
+        link: "/customer/dashboard/",
+      });
+    }
+  };
 
   /* fetches student attendance data from the API */
   const fetchAttendanceData = () => {
@@ -42,6 +55,7 @@ function StudentAttendanceDetails({
 
   /* runs on component mount */
   useEffect(() => {
+    setDefaultBackButton();
     fetchAttendanceData();
   }, []);
 
@@ -74,13 +88,14 @@ function StudentAttendanceDetails({
     <Fragment>
       <div className="attendance-details-page">
         <TopBar
-          customerLastNameKanji={customerProfileData?.last_name_kanji}
-          backButtonParams={backButtonParams}
-          setBackButtonParams={setBackButtonParams}
+          customerProfileData={customerProfileData}
+          setCustomerProfileData={setCustomerProfileData}
+          customerBackButtonParams={customerBackButtonParams}
+          setCustomerBackButtonParams={setCustomerBackButtonParams}
         />
         <BackButton
-          backButtonParams={backButtonParams}
-          setBackButtonParams={setBackButtonParams}
+          customerBackButtonParams={customerBackButtonParams}
+          setCustomerBackButtonParams={setCustomerBackButtonParams}
         />
         <section id="student-attendance-details-section">
           <div className="student-attendance-details-container">

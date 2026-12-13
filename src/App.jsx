@@ -100,7 +100,8 @@ function App() {
   });
 
   // CUSTOMER DASHBOARD PROPS
-  const [backButtonParams, setBackButtonParams] = useState({
+  const [customerBackButtonParams, setCustomerBackButtonParams] = useState({
+    originSet: false,
     isVisible: false,
     text: "",
     link: "",
@@ -521,8 +522,8 @@ function App() {
               <CustomerDashboard
                 customerProfileData={customerProfileData}
                 setCustomerProfileData={setCustomerProfileData}
-                backButtonParams={backButtonParams}
-                setBackButtonParams={setBackButtonParams}
+                customerBackButtonParams={customerBackButtonParams}
+                setCustomerBackButtonParams={setCustomerBackButtonParams}
               />
             </CustomerProtectedRoute>
           }
@@ -536,8 +537,8 @@ function App() {
               <StudentAttendanceDetails
                 customerProfileData={customerProfileData}
                 setCustomerProfileData={setCustomerProfileData}
-                backButtonParams={backButtonParams}
-                setBackButtonParams={setBackButtonParams}
+                customerBackButtonParams={customerBackButtonParams}
+                setCustomerBackButtonParams={setCustomerBackButtonParams}
               />
             </CustomerProtectedRoute>
           }

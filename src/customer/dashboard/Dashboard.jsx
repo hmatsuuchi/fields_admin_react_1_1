@@ -1,6 +1,4 @@
 import React, { Fragment, useState, useEffect } from "react";
-/* AXIOS */
-import instance from "../../axios/axios_authenticated";
 // CSS
 import "./Dashboard.scss";
 // COMPONENTS
@@ -12,8 +10,8 @@ import StudentAttendance from "./StudentAttendance";
 function Dashboard({
   customerProfileData,
   setCustomerProfileData,
-  backButtonParams,
-  setBackButtonParams,
+  customerBackButtonParams,
+  setCustomerBackButtonParams,
 }) {
   /* ------------------------------------------- */
   /* ------------------ STATE ------------------ */
@@ -23,25 +21,6 @@ function Dashboard({
   /* ------------------ FUNCTIONS ------------------ */
   /* ----------------------------------------------- */
 
-  /* fetches customer profile data from the API */
-  const fetchCustomerProfileData = () => {
-    instance
-      .get("api/dashboard/dashboard/customer_profile/")
-      .then((response) => {
-        if (response) {
-          setCustomerProfileData(response.data.customer_profile);
-        }
-      })
-      .catch((error) => {
-        console.error("Error fetching data:", error);
-      });
-  };
-
-  /* runs on component mount */
-  useEffect(() => {
-    fetchCustomerProfileData();
-  }, []);
-
   /* ---------------------------------------- */
   /* -----------------  JSX ----------------- */
   /* ---------------------------------------- */
@@ -50,19 +29,28 @@ function Dashboard({
       <section id="customer-dashboard-section">
         <div className="customer-dashboard-container">
           <BackButton
-            backButtonParams={backButtonParams}
-            setBackButtonParams={setBackButtonParams}
+            customerBackButtonParams={customerBackButtonParams}
+            setCustomerBackButtonParams={setCustomerBackButtonParams}
           />
           <TopBar
-            customerLastNameKanji={customerProfileData?.last_name_kanji}
-            setBackButtonParams={setBackButtonParams}
+            customerProfileData={customerProfileData}
+            setCustomerProfileData={setCustomerProfileData}
+            setCustomerBackButtonParams={setCustomerBackButtonParams}
           />
           <div className="widget-container">
             <StudentAttendance
-              customerLastNameKanji={customerProfileData?.last_name_kanji}
-              setBackButtonParams={setBackButtonParams}
+              setCustomerBackButtonParams={setCustomerBackButtonParams}
             />
             <StudentInvoices />
+          </div>
+          <div className="footer-container">
+            <div className="contact-info-container">
+              <div className="name">フィールズ</div>
+              <div>〒770-8053 徳島県徳島市沖浜東3-2</div>
+              <div>オプスフジタ 2階 I号室</div>
+              <div>088-661-3464</div>
+              <div>info@fields.com</div>
+            </div>
           </div>
         </div>
       </section>
