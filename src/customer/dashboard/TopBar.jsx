@@ -62,7 +62,7 @@ function TopBar({
               })
             }
           />
-          <div className="fields-name">フィールズ英会話</div>
+          <div className="fields-name">フィールズ</div>
           <div className="customer-name">
             {customerProfileData?.last_name_kanji
               ? `${customerProfileData.last_name_kanji}様`

@@ -49,7 +49,7 @@ function Dashboard({
               <div>〒770-8053 徳島県徳島市沖浜東3-2</div>
               <div>オプスフジタ 2階 I号室</div>
               <div>088-661-3464</div>
-              <div>info@fields.com</div>
+              <div>info@fields.jp</div>
             </div>
           </div>
         </div>
