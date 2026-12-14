@@ -26,15 +26,17 @@ $p3-green-2: #9dc08b;
 $p3-green-3: #609966;
 $p3-green-4: #40513b;
 
+body {
+  background-color: rgb(235, 235, 235);
+}
+
 .attendance-details-page {
   height: 100dvh;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  justify-items: center;
 }
 
 #student-attendance-details-section {
   width: 100%;
+  min-height: 100dvh;
 
   scrollbar-width: none; // Firefox
   -ms-overflow-style: none; // old Edge/IE
@@ -43,11 +45,8 @@ $p3-green-4: #40513b;
     display: none; // Chrome, Safari
   }
 
-  background-color: rgb(235, 235, 235);
-
   overflow-y: auto;
 
-  min-height: 0;
   display: grid;
   grid-template-rows: minmax(0, 1fr);
 

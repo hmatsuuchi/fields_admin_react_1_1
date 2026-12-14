@@ -7,8 +7,6 @@ import TopBar from "../TopBar";
 import LoadingSpinner from "../LoadingSpinner";
 // CSS
 import "./StudentAttendanceDetails.scss";
-// REACT ROUTER
-import { useLocation } from "react-router-dom";
 
 function StudentAttendanceDetails({
   customerProfileData,

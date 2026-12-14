@@ -7,6 +7,10 @@ $grey-dark: rgb(50, 50, 50);
 $grey-medium: rgb(100, 100, 100);
 $grey-light: rgb(150, 150, 150);
 
+body {
+  background-color: rgb(235, 235, 235);
+}
+
 #customer-dashboard-section {
   .customer-dashboard-container {
     background-color: rgb(235, 235, 235);
