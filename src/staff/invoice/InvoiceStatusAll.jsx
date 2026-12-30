@@ -373,7 +373,10 @@ function InvoiceStatusAll({
                       {invoice.year}年{invoice.month}月
                     </div>
                     <div className="invoice-total">
-                      ¥{total.toLocaleString("ja-JP")}
+                      ¥
+                      {total.toLocaleString("ja-JP", {
+                        maximumFractionDigits: 0,
+                      })}
                     </div>
                   </div>
 

@@ -19,6 +19,8 @@ function TopBar({
   const isDashboard =
     pathname === "/customer/dashboard" || pathname === "/customer/dashboard/";
 
+  const [isMenuActive, setIsMenuActive] = React.useState(false);
+
   /* ----------------------------------------------- */
   /* ------------------ FUNCTIONS ------------------ */
   /* ----------------------------------------------- */
@@ -69,12 +71,21 @@ function TopBar({
               : ""}
           </div>
         </div>
-        <button className="menu-button">
+        <button
+          className="menu-button"
+          onClick={() => setIsMenuActive(!isMenuActive)}
+        >
           <div className="bar-element" />
           <div className="bar-element" />
           <div className="bar-element" />
         </button>
       </div>
+      <nav className={isMenuActive ? "active" : ""}>
+        <div>ダッシュボード</div>
+        <div>出欠明細</div>
+        <div className="menu-divider" />
+        <div>ログアウト</div>
+      </nav>
     </section>
   );
 }

@@ -403,6 +403,11 @@ function InvoiceStatusAllToolbar({
     displayStudentOnly,
   ]);
 
+  // gets current year to generate year options for the year filter select
+  const currentYear = new Date().getFullYear();
+  const startYear = 2024;
+  const endYear = currentYear + 1;
+
   /* ---------------------------------------- */
   /* -----------------  JSX ----------------- */
   /* ---------------------------------------- */
@@ -412,16 +417,9 @@ function InvoiceStatusAllToolbar({
       id="invoice-status-all-toolbar"
       className={disableToolbarButtons ? "disable-toolbar-buttons" : ""}
     >
-      {/* <ToolbarBackButton
-        backButtonText={backButtonText}
-        backButtonLink={backButtonLink}
-        displayBackButton={displayBackButton}
-        setDisplayBackButton={setDisplayBackButton}
-      /> */}
-
       <ToolbarBackButton
         backButtonText={"ダッシュボード"}
-        backButtonLink={"/some/link/"}
+        backButtonLink={"/staff/dashboard/"}
         displayBackButton={true}
         setDisplayBackButton={setDisplayBackButton}
       />
@@ -455,8 +453,14 @@ function InvoiceStatusAllToolbar({
           tabIndex={3}
         >
           <option value={""}>-------</option>
-          <option value={2026}>2026年</option>
-          <option value={2025}>2025年</option>
+          {Array.from(
+            { length: endYear - startYear + 1 },
+            (_, index) => endYear - index,
+          ).map((year) => (
+            <option key={year} value={year}>
+              {year}年
+            </option>
+          ))}
         </select>
         <select
           className="month-select"

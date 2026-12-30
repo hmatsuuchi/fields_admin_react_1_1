@@ -94,7 +94,6 @@ function Attendance({
           .then((response) => {
             if (response) {
               setAttendances(response.data.attendance_records);
-              console.log(response.data.attendance_records);
             }
           });
       } catch (e) {

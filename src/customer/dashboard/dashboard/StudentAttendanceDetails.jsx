@@ -91,10 +91,10 @@ function StudentAttendanceDetails({
           customerBackButtonParams={customerBackButtonParams}
           setCustomerBackButtonParams={setCustomerBackButtonParams}
         />
-        <BackButton
+        {/* <BackButton
           customerBackButtonParams={customerBackButtonParams}
           setCustomerBackButtonParams={setCustomerBackButtonParams}
-        />
+        /> */}
         <section id="student-attendance-details-section">
           <div className="student-attendance-details-container">
             {attendanceData ? (
