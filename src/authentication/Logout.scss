@@ -20,8 +20,9 @@ $grey: #3a3939;
     border-radius: 0.5rem;
 
     width: calc(100% - 4rem);
+    max-width: 350px;
 
-    padding: 3rem 1rem;
+    padding: 4rem 1rem;
 
     display: grid;
     place-items: center;
