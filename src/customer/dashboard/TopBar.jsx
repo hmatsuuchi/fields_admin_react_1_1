@@ -1,15 +1,11 @@
 import React, { useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 /* AXIOS */
 import instance from "../../axios/axios_authenticated";
 // CSS
 import "./TopBar.scss";
 
-function TopBar({
-  customerProfileData,
-  setCustomerProfileData,
-  setCustomerBackButtonParams,
-}) {
+function TopBar({ customerProfileData, setCustomerProfileData }) {
   /* ------------------------------------------- */
   /* ------------------ STATE ------------------ */
   /* ------------------------------------------- */
@@ -44,6 +40,11 @@ function TopBar({
     !customerProfileData ? fetchCustomerProfileData() : null;
   }, []);
 
+  // closes the menu whenever the pathname changes
+  useEffect(() => {
+    setIsMenuActive(false);
+  }, [pathname]);
+
   /* ---------------------------------------- */
   /* -----------------  JSX ----------------- */
   /* ---------------------------------------- */
@@ -55,14 +56,7 @@ function TopBar({
           <Link
             className={`customer-chip${isDashboard ? " is-dashboard" : ""}`}
             to="/customer/dashboard/"
-            onClick={() =>
-              setCustomerBackButtonParams({
-                originSet: false,
-                isVisible: false,
-                text: "",
-                link: "",
-              })
-            }
+            aria-label="ダッシュボードへ"
           />
           <div className="fields-name">フィールズ</div>
           <div className="customer-name">
@@ -72,19 +66,29 @@ function TopBar({
           </div>
         </div>
         <button
-          className="menu-button"
-          onClick={() => setIsMenuActive(!isMenuActive)}
+          type="button"
+          className={`menu-button${isMenuActive ? " is-open" : ""}`}
+          aria-label={isMenuActive ? "メニューを閉じる" : "メニューを開く"}
+          aria-expanded={isMenuActive}
+          onClick={() => setIsMenuActive((open) => !open)}
         >
           <div className="bar-element" />
           <div className="bar-element" />
           <div className="bar-element" />
         </button>
       </div>
-      <nav className={isMenuActive ? "active" : ""}>
-        <div>ダッシュボード</div>
-        <div>出欠明細</div>
-        <div className="menu-divider" />
-        <div>ログアウト</div>
+      <nav
+        id="customer-menu"
+        aria-label="顧客メニュー"
+        className={isMenuActive ? "active" : ""}
+      >
+        <NavLink to="/customer/dashboard/" end>
+          ダッシュボード
+        </NavLink>
+        <NavLink to="/customer/dashboard/student_attendance_details/">
+          出欠明細
+        </NavLink>
+        <NavLink to="/logout/">ログアウト</NavLink>
       </nav>
     </section>
   );

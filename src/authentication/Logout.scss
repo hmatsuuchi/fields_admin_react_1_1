@@ -1,0 +1,46 @@
+$teal: #00b8a9;
+$beige: #f8f3d4;
+$red: #f6416c;
+$yellow: #ffde7d;
+
+$pre-enrolled: #fdbc00;
+$light-grey: #adadad;
+$lighter-grey: #f1f1f1;
+$grey: #3a3939;
+
+#logout-section {
+  display: grid;
+  place-items: center;
+  height: 100vh;
+
+  .logout-container {
+    background-color: #ffffff;
+
+    border: solid 1px #000000;
+    border-radius: 0.5rem;
+
+    width: calc(100% - 4rem);
+
+    padding: 3rem 1rem;
+
+    display: grid;
+    place-items: center;
+
+    .logout-message {
+      font-size: 1.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .login-link {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #ffffff;
+
+      padding: 0.4rem 1rem;
+
+      border-radius: 0.3rem;
+
+      background-color: $teal;
+    }
+  }
+}

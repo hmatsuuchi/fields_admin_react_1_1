@@ -1,10 +1,4 @@
-import React, {
-  useState,
-  useEffect,
-  useRef,
-  useCallback,
-  Fragment,
-} from "react";
+import React, { useState, useEffect, Fragment } from "react";
 // AXIOS
 import instance from "../../axios/axios_authenticated";
 // COMPONENTS
@@ -14,7 +8,7 @@ import "./StudentAttendance.scss";
 // REACT ROUTER
 import { Link } from "react-router-dom";
 
-function StudentAttendance({ setCustomerBackButtonParams }) {
+function StudentAttendance() {
   /* ------------------------------------------- */
   /* ------------------ STATE ------------------ */
   /* ------------------------------------------- */
@@ -89,16 +83,8 @@ function StudentAttendance({ setCustomerBackButtonParams }) {
         <div className="student-attendance-header">
           <div className="customer-card-title">出欠履歴</div>
           <Link
-            to="/customer/dashboard/student_attendance_details"
+            to="/customer/dashboard/student_attendance_details/"
             className="details-button"
-            onClick={() =>
-              setCustomerBackButtonParams({
-                originSet: true,
-                isVisible: true,
-                text: "ダッシュボードへ戻る",
-                link: "/customer/dashboard/",
-              })
-            }
           >
             明細を見る
           </Link>

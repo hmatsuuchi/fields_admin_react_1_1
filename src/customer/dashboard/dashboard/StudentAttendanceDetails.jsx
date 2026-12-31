@@ -2,8 +2,6 @@ import React, { Fragment, useState, useEffect } from "react";
 // AXIOS
 import instance from "../../../axios/axios_authenticated";
 // COMPONENTS
-import BackButton from "../BackButton";
-import TopBar from "../TopBar";
 import LoadingSpinner from "../LoadingSpinner";
 // CSS
 import "./StudentAttendanceDetails.scss";
@@ -11,8 +9,6 @@ import "./StudentAttendanceDetails.scss";
 function StudentAttendanceDetails({
   customerProfileData,
   setCustomerProfileData,
-  customerBackButtonParams,
-  setCustomerBackButtonParams,
 }) {
   /* ------------------------------------------- */
   /* ------------------ STATE ------------------ */
@@ -24,18 +20,6 @@ function StudentAttendanceDetails({
   /* ----------------------------------------------- */
   /* ------------------ FUNCTIONS ------------------ */
   /* ----------------------------------------------- */
-
-  // sets back button default if not set by origin
-  const setDefaultBackButton = () => {
-    if (!customerBackButtonParams?.originSet) {
-      setCustomerBackButtonParams({
-        originSet: false,
-        isVisible: true,
-        text: "ダッシュボードへ戻る",
-        link: "/customer/dashboard/",
-      });
-    }
-  };
 
   /* fetches student attendance data from the API */
   const fetchAttendanceData = () => {
@@ -53,7 +37,6 @@ function StudentAttendanceDetails({
 
   /* runs on component mount */
   useEffect(() => {
-    setDefaultBackButton();
     fetchAttendanceData();
   }, []);
 
@@ -85,16 +68,6 @@ function StudentAttendanceDetails({
   return (
     <Fragment>
       <div className="attendance-details-page">
-        <TopBar
-          customerProfileData={customerProfileData}
-          setCustomerProfileData={setCustomerProfileData}
-          customerBackButtonParams={customerBackButtonParams}
-          setCustomerBackButtonParams={setCustomerBackButtonParams}
-        />
-        {/* <BackButton
-          customerBackButtonParams={customerBackButtonParams}
-          setCustomerBackButtonParams={setCustomerBackButtonParams}
-        /> */}
         <section id="student-attendance-details-section">
           <div className="student-attendance-details-container">
             {attendanceData ? (

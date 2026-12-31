@@ -15,8 +15,6 @@ body {
   .customer-dashboard-container {
     background-color: rgb(235, 235, 235);
 
-    min-height: 100dvh;
-
     overflow-y: auto;
 
     scrollbar-width: none;
@@ -38,6 +36,7 @@ body {
       justify-self: center;
 
       width: calc(100vw - 1rem);
+
       display: grid;
 
       .customer-card {

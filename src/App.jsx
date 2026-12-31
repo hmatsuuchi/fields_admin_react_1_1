@@ -37,6 +37,7 @@ import AccountTransactions from "./staff/accounting/AccountTransactions";
 // COMPONENTS - CUSTOMER
 import CustomerDashboard from "./customer/dashboard/Dashboard";
 import StudentAttendanceDetails from "./customer/dashboard/dashboard/StudentAttendanceDetails";
+import CustomerLayout from "./customer/CustomerLayout";
 // COMPONENTS - DISPLAY - GENERAL
 import DisplayDashboard from "./display/dashboard/Dashboard";
 // COMPONENTS - DISPLAY - GAME
@@ -100,12 +101,6 @@ function App() {
   });
 
   // CUSTOMER DASHBOARD PROPS
-  const [customerBackButtonParams, setCustomerBackButtonParams] = useState({
-    originSet: false,
-    isVisible: false,
-    text: "",
-    link: "",
-  });
   const [customerProfileData, setCustomerProfileData] = useState(null);
 
   /* ------------------------------------------- */
@@ -519,30 +514,19 @@ function App() {
           path="/customer/dashboard"
           element={
             <CustomerProtectedRoute isAuth={isAuth} isCustomer={isCustomer}>
-              <CustomerDashboard
+              <CustomerLayout
                 customerProfileData={customerProfileData}
                 setCustomerProfileData={setCustomerProfileData}
-                customerBackButtonParams={customerBackButtonParams}
-                setCustomerBackButtonParams={setCustomerBackButtonParams}
               />
             </CustomerProtectedRoute>
           }
-        ></Route>
-
-        {/* CUSTOMER ROUTES - STUDENT ATTENDANCE DETAILS */}
-        <Route
-          path="/customer/dashboard/student_attendance_details"
-          element={
-            <CustomerProtectedRoute isAuth={isAuth} isCustomer={isCustomer}>
-              <StudentAttendanceDetails
-                customerProfileData={customerProfileData}
-                setCustomerProfileData={setCustomerProfileData}
-                customerBackButtonParams={customerBackButtonParams}
-                setCustomerBackButtonParams={setCustomerBackButtonParams}
-              />
-            </CustomerProtectedRoute>
-          }
-        ></Route>
+        >
+          <Route index element={<CustomerDashboard />} />
+          <Route
+            path="student_attendance_details"
+            element={<StudentAttendanceDetails />}
+          />
+        </Route>
 
         {/* DISPLAY ROUTES - DASHBOARD */}
         <Route

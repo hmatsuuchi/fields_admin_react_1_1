@@ -2,17 +2,10 @@ import React, { Fragment, useState, useEffect } from "react";
 // CSS
 import "./Dashboard.scss";
 // COMPONENTS
-import BackButton from "./BackButton";
-import TopBar from "./TopBar";
 import StudentInvoices from "./StudentInvoices";
 import StudentAttendance from "./StudentAttendance";
 
-function Dashboard({
-  customerProfileData,
-  setCustomerProfileData,
-  customerBackButtonParams,
-  setCustomerBackButtonParams,
-}) {
+function Dashboard({ customerProfileData, setCustomerProfileData }) {
   /* ------------------------------------------- */
   /* ------------------ STATE ------------------ */
   /* ------------------------------------------- */
@@ -28,19 +21,8 @@ function Dashboard({
     <Fragment>
       <section id="customer-dashboard-section">
         <div className="customer-dashboard-container">
-          <BackButton
-            customerBackButtonParams={customerBackButtonParams}
-            setCustomerBackButtonParams={setCustomerBackButtonParams}
-          />
-          <TopBar
-            customerProfileData={customerProfileData}
-            setCustomerProfileData={setCustomerProfileData}
-            setCustomerBackButtonParams={setCustomerBackButtonParams}
-          />
           <div className="widget-container">
-            <StudentAttendance
-              setCustomerBackButtonParams={setCustomerBackButtonParams}
-            />
+            <StudentAttendance />
             <StudentInvoices />
           </div>
           <div className="footer-container">
